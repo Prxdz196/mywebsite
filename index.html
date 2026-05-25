@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>a lil reminder 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+
+body{
+  min-height:100vh;
+  background:#FFF0F5;
+  font-family:'DM Sans',sans-serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:32px 24px 24px;
+  position:relative;
+}
+
+.blob{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(48px);
+  opacity:0.35;
+  pointer-events:none;
+  z-index:0;
+}
+.b1{width:220px;height:220px;background:#FFB6C1;top:-60px;left:-60px}
+.b2{width:180px;height:180px;background:#E8B4F8;bottom:-40px;right:-40px}
+.b3{width:120px;height:120px;background:#FFD6E7;bottom:80px;left:10px}
+
+.sprinkles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sp{position:absolute;border-radius:50%;opacity:0.18}
+
+.content{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:340px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:0;
+}
+
+.bow{
+  font-size:52px;
+  line-height:1;
+  animation:float 3s ease-in-out infinite;
+  margin-bottom:6px;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.hi{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:15px;
+  color:#C47FA0;
+  letter-spacing:0.5px;
+  margin-bottom:4px;
+}
+
+.main-text{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  font-weight:700;
+  color:#2D1B25;
+  line-height:1.25;
+  margin-bottom:20px;
+}
+
+.card{
+  background:#fff;
+  border-radius:28px;
+  padding:24px 28px;
+  width:100%;
+  box-shadow:0 8px 40px rgba(196,127,160,0.15);
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:linear-gradient(90deg,#FFB6C1,#E8B4F8,#FFB6C1);
+  background-size:200%;
+  animation:shimmer 2.5s linear infinite;
+}
+@keyframes shimmer{0%{background-position:200%}100%{background-position:-200%}}
+
+.owed-label{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:#C4A0B5;
+  margin-bottom:6px;
+}
+
+.amount{
+  font-family:'Playfair Display',serif;
+  font-size:56px;
+  font-weight:700;
+  color:#2D1B25;
+  line-height:1;
+  letter-spacing:-1px;
+}
+
+.amount-sub{
+  font-size:12px;
+  color:#C4A0B5;
+  margin-top:6px;
+  font-style:italic;
+}
+
+.divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,#F5D0E0,transparent);
+  margin:16px 0;
+}
+
+.status-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:12px;
+}
+.status-key{color:#C4A0B5}
+.status-val{
+  background:#FFF0F5;
+  color:#D4618A;
+  padding:3px 10px;
+  border-radius:20px;
+  font-weight:600;
+  font-size:11px;
+  letter-spacing:0.3px;
+}
+
+.note{
+  font-size:14px;
+  color:#A07090;
+  line-height:1.6;
+  margin-bottom:22px;
+  font-style:italic;
+}
+
+.pay-btn{
+  display:block;
+  width:100%;
+  background:linear-gradient(135deg,#F472B6,#C084FC);
+  color:#fff;
+  border:none;
+  border-radius:50px;
+  padding:17px 24px;
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;
+  font-weight:600;
+  text-align:center;
+  cursor:pointer;
+  text-decoration:none;
+  letter-spacing:0.2px;
+  box-shadow:0 8px 24px rgba(196,132,252,0.4);
+  transition:transform 0.15s,box-shadow 0.15s;
+  margin-bottom:10px;
+}
+.pay-btn:active{transform:scale(0.97);box-shadow:0 4px 12px rgba(196,132,252,0.3)}
+
+.upi-box{
+  display:none;
+  width:100%;
+  background:#fff;
+  border:1.5px solid #F5D0E0;
+  border-radius:20px;
+  padding:18px 20px;
+  margin-bottom:10px;
+}
+.upi-box.show{display:block}
+.upi-label{font-size:11px;color:#C4A0B5;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.upi-id{
+  font-size:16px;
+  font-weight:600;
+  color:#2D1B25;
+  letter-spacing:0.5px;
+  word-break:break-all;
+  margin-bottom:12px;
+}
+.copy-btn{
+  width:100%;
+  background:#FFF0F5;
+  color:#D4618A;
+  border:1.5px solid #F5C0D5;
+  border-radius:50px;
+  padding:11px;
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background 0.15s;
+}
+.copy-btn:active{background:#F5D0E0}
+
+.tiny{
+  font-size:11px;
+  color:#D4B8C8;
+  margin-top:6px;
+  font-style:italic;
+}
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<div class="sprinkles" id="sp"></div>
+
+<div class="content">
+
+  <div class="bow">🎀</div>
+  <div class="hi">hey Naresh 😁,</div>
+  <div class="main-text">just a tiny<br>lil reminder 🌸</div>
+
+  <div class="card">
+    <div class="owed-label">you owe me</div>
+    <div class="amount">₹2,000</div>
+    <div class="amount-sub">But it's been a while 🥺</div>
+    <div class="divider"></div>
+     
+    <div class="status-row">
+      <span class="status-key">payment status</span>
+      <span class="status-val">😴 pending</span>
+    </div>
+  </div>
+
+  <div class="note">"no rush" <br>I know you will return it bro 🙃</div>
+
+  <a class="pay-btn" href="#" onclick="show(event)">
+    💸 Click Here →
+  </a>
+
+  <div class="upi-box" id="upi-box">
+    <div class="upi-label">send it here 🎀</div>
+    <div class="upi-id" id="upi-val">UPI PAYMENT 🩷</div>
+    <button class="copy-btn" onclick="doCopy()">umamaheshwari21783@ibl</button>
+  </div>
+
+  <div class="tiny">made with mild desperation 😞</div>
+
+</div>
+
+<script>
+var UPI = 'UPI ID';
+document.getElementById('upi-val').textContent = UPI;
+
+var sp = document.getElementById('sp');
+var cols = ['#FFB6C1','#E8B4F8','#FFD6E7','#FFC8DD','#F9C6E0'];
+for(var i=0;i<22;i++){
+  var d=document.createElement('div');
+  d.className='sp';
+  var s=Math.random()*8+4;
+  d.style.cssText='width:'+s+'px;height:'+s+'px;background:'+cols[i%cols.length]+';top:'+Math.random()*100+'%;left:'+Math.random()*100+'%;';
+  sp.appendChild(d);
+}
+
+function show(e){
+  e.preventDefault();
+  document.getElementById('upi-box').classList.add('show');
+}
+function doCopy(){
+  var b=document.querySelector('.copy-btn');
+  navigator.clipboard.writeText(UPI).then(function(){
+    b.textContent='✔ copied! go pay 🩷';
+    setTimeout(function(){b.textContent='umamaheshwari21783@ibl';},2500);
+  }).catch(function(){alert('UPI: '+UPI);});
+}
+</script>
+</body>
+</html>
